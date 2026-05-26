@@ -1,93 +1,86 @@
-import { useCallback } from "react";
-import Particles from "react-tsparticles";
-// Use the v3 slim engine to import only what's needed for performance
-import { loadSlim } from "@tsparticles/slim";
+import { useEffect, useRef } from "react";
 
 const BackgroundAnimation = () => {
-    const particlesInit = useCallback(async engine => {
-        // Load the slim version of tsparticles to keep the bundle size small
-        await loadSlim(engine);
-    }, []);
+    const canvasRef = useRef(null);
 
-    const particlesLoaded = useCallback(async container => {
-        console.log("Background particles loaded", container);
+    useEffect(() => {
+        const canvas = canvasRef.current;
+        const ctx = canvas.getContext("2d");
+        let animationId;
+
+        const resize = () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        };
+        resize();
+        window.addEventListener("resize", resize);
+
+        const COLORS = ["#3b82f6", "#06b6d4"];
+        const count = 45;
+
+        const dots = Array.from({ length: count }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 0.8,
+            vy: (Math.random() - 0.5) * 0.8,
+            r: Math.random() * 2 + 1,
+            color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        }));
+
+        const draw = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw links with gradient between the two dot colors
+            for (let i = 0; i < dots.length; i++) {
+                for (let j = i + 1; j < dots.length; j++) {
+                    const dx = dots[i].x - dots[j].x;
+                    const dy = dots[i].y - dots[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 150) {
+                        const alpha = 0.35 * (1 - dist / 150);
+                        const grad = ctx.createLinearGradient(
+                            dots[i].x, dots[i].y, dots[j].x, dots[j].y
+                        );
+                        grad.addColorStop(0, dots[i].color + Math.round(alpha * 255).toString(16).padStart(2, '0'));
+                        grad.addColorStop(1, dots[j].color + Math.round(alpha * 255).toString(16).padStart(2, '0'));
+                        ctx.beginPath();
+                        ctx.strokeStyle = grad;
+                        ctx.lineWidth = 0.8;
+                        ctx.moveTo(dots[i].x, dots[i].y);
+                        ctx.lineTo(dots[j].x, dots[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // Draw dots
+            dots.forEach(d => {
+                ctx.beginPath();
+                ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                ctx.fillStyle = d.color + "99";
+                ctx.fill();
+
+                d.x += d.vx;
+                d.y += d.vy;
+                if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
+                if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
+            });
+
+            animationId = requestAnimationFrame(draw);
+        };
+
+        draw();
+
+        return () => {
+            cancelAnimationFrame(animationId);
+            window.removeEventListener("resize", resize);
+        };
     }, []);
 
     return (
-        <Particles
-            id="tsparticles"
-            init={particlesInit}
-            loaded={particlesLoaded}
-            className="absolute inset-0 -z-50 pointer-events-none"
-            options={{
-                background: {
-                    color: {
-                        value: "transparent",
-                    },
-                },
-                fpsLimit: 120,
-                interactivity: {
-                    events: {
-                        onClick: {
-                            enable: true,
-                            mode: "push",
-                        },
-                        onHover: {
-                            enable: true,
-                            mode: "repulse",
-                        },
-                        resize: true,
-                    },
-                    modes: {
-                        push: {
-                            quantity: 4,
-                        },
-                        repulse: {
-                            distance: 100,
-                            duration: 0.4,
-                        },
-                    },
-                },
-                particles: {
-                    color: {
-                        value: ["#3b82f6", "#06b6d4"], // primary and accent colors
-                    },
-                    links: {
-                        color: "#27272a", // matches the border color
-                        distance: 150,
-                        enable: true,
-                        opacity: 0.5,
-                        width: 1,
-                    },
-                    move: {
-                        direction: "none",
-                        enable: true,
-                        outModes: {
-                            default: "bounce",
-                        },
-                        random: false,
-                        speed: 1.5,
-                        straight: false,
-                    },
-                    number: {
-                        density: {
-                            enable: true,
-                            area: 800,
-                        },
-                        value: 60,
-                    },
-                    opacity: {
-                        value: 0.3,
-                    },
-                    shape: {
-                        type: "circle",
-                    },
-                    size: {
-                        value: { min: 1, max: 3 },
-                    },
-                },
-                detectRetina: true,
-            }}
+        <canvas
+            ref={canvasRef}
+            className="fixed inset-0 -z-50 pointer-events-none"
         />
     );
 };
