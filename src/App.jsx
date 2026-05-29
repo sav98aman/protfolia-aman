@@ -9,6 +9,7 @@ const Navbar = React.lazy(() => import('./components/Navbar'));
 const GithubActivity = React.lazy(() => import('./components/GithubActivity'));
 const CodeShowcase = React.lazy(() => import('./components/CodeShowcase'));
 const Contact = React.lazy(() => import('./components/Contact'));
+const JobMatcher = React.lazy(() => import('./components/JobMatcher'));
 const BackgroundAnimation = React.lazy(() => import('./components/BackgroundAnimation'));
 
 import gsap from 'gsap';
@@ -70,6 +71,10 @@ function App() {
 
         <div id="projects" className="section-fade">
           <Projects />
+        </div>
+
+        <div id="job-matcher" className="section-fade">
+          <JobMatcher />
         </div>
 
         <div id="contact" className="section-fade">
