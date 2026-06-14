@@ -9,6 +9,7 @@ const experiences = [
         role: "Software Developer",
         period: "03/2023 – Present",
         location: "Hyderabad",
+        url: "https://investobull.com/",
         description: "Developing and maintaining scalable backend systems for intraday trading, technical analysis, and AI-powered fintech solutions.",
         highlights: [
             "Built Intraday Screener supporting FUT & OPT, Technical Analysis, Fundamental, and Chart Patterns.",
@@ -17,13 +18,14 @@ const experiences = [
             "Implemented robust monitoring with Prometheus + Grafana and ELK stack for high-volume systems (10k+ users).",
             "Refactored backend architecture with Redis caching, reducing API response times by 30%."
         ],
-        tech: ["Java", "Spring Boot", "MySQL", "Redis", "Kafka", "Prometheus", "Grafana", "OpenAI", "ELK"]
+        tech: ["Java", "Python", , "FastAPI", "Spring Boot", "MySQL", "Redis", "Kafka", "Prometheus", "Grafana", "OpenAI", "ELK"]
     },
     {
         company: "JM Financial (Blinkx) – Investobull Fintech Pvt Ltd",
         role: "Backend Developer",
         period: "06/2023 – 12/2023",
         location: "Hyderabad",
+        url: "https://blinkx.in/",
         description: "Developed backend services for Blinkx, a mobile trading platform for call options and technical analysis.",
         highlights: [
             "Designed and developed user and marketplace services using Microservices.",
@@ -105,15 +107,19 @@ const Experience = () => {
                                     </div>
                                 </div>
 
-                                <motion.div
-                                    whileHover={{ scale: 1.1, rotate: 5 }}
-                                    className="hidden md:flex flex-col items-center justify-center p-4 rounded-xl border border-border bg-surface/50 group-hover:border-primary/50 transition-colors"
-                                >
-                                    <div className="text-primary mb-2">
-                                        <ExternalLink size={24} />
-                                    </div>
-                                    <span className="text-[10px] font-bold uppercase tracking-widest text-foreground/30">Details</span>
-                                </motion.div>
+                                {exp.url && (
+                                    <a href={exp.url} target="_blank" rel="noopener noreferrer">
+                                        <motion.div
+                                            whileHover={{ scale: 1.1, rotate: 5 }}
+                                            className="hidden md:flex flex-col items-center justify-center p-4 rounded-xl border border-border bg-surface/50 group-hover:border-primary/50 transition-colors"
+                                        >
+                                            <div className="text-primary mb-2">
+                                                <ExternalLink size={24} />
+                                            </div>
+                                            <span className="text-[10px] font-bold uppercase tracking-widest text-foreground/30">Details</span>
+                                        </motion.div>
+                                    </a>
+                                )}
                             </div>
                         </motion.div>
                     ))}

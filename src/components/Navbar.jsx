@@ -9,6 +9,7 @@ const Navbar = () => {
         { name: 'Experience', href: '#experience' },
         { name: 'Skills', href: '#skills' },
         { name: 'Projects', href: '#projects' },
+        { name: 'Investors', href: '#investors' },
         { name: 'Contact', href: '#contact' },
     ];
 
@@ -54,7 +55,7 @@ const Navbar = () => {
 
                     <div className="hidden md:block">
                         <a
-                            href="/resume.pdf"
+                            href="/Aman-kumar-Resume.pdf"
                             download
                             className="px-5 py-2 bg-foreground text-background rounded-full text-xs font-bold hover:scale-105 transition-transform active:scale-95 inline-block"
                         >

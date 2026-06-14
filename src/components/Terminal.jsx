@@ -87,7 +87,7 @@ const Terminal = () => {
                 {history.map((line, i) => (
                     <div
                         key={i}
-                        className={line.type === 'user' ? 'text-primary' : 'text-foreground/90 whitespace-pre-wrap'}
+                        className={line.type === 'user' ? 'text-emerald-400 font-semibold' : 'text-foreground/80 whitespace-pre-wrap'}
                     >
                         {line.type === 'user' && <span className="text-accent mr-2">➜ ~</span>}
                         {line.content}
@@ -107,7 +107,7 @@ const Terminal = () => {
                         onChange={(e) => setInput(e.target.value)}
                         onKeyDown={handleCommand}
                         disabled={isThinking}
-                        className="flex-1 bg-transparent border-none outline-none text-foreground caret-primary disabled:opacity-50"
+                        className="flex-1 bg-transparent border-none outline-none text-emerald-400 font-semibold caret-primary disabled:opacity-50"
                         placeholder={isThinking ? 'Wait for AI...' : 'Type a command or ask a question about Aman...'}
                     />
                 </div>

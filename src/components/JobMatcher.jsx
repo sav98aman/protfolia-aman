@@ -1,37 +1,41 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { Briefcase, CheckCircle, BookOpen, Loader, Sparkles, RotateCcw } from 'lucide-react';
+import { Briefcase, CheckCircle, BookOpen, Loader, Sparkles, RotateCcw, Upload, FileText, X } from 'lucide-react';
 import TypeWriterHeader from './TypeWriterHeader';
 
 const genAI = new GoogleGenerativeAI(import.meta.env.VITE_GEMINI_API_KEY || '');
 
+const _expYears = Math.floor((new Date() - new Date('2023-03-01')) / (1000 * 60 * 60 * 24 * 365.25));
+
 const AMAN_PROFILE = `
 Name: Aman Kumar
-Role: Software Developer (Backend / Fintech / AI) — ${Math.floor((new Date() - new Date('2023-03-01')) / (1000*60*60*24*365.25))}+ years experience
+Role: Software Developer — Backend / Fintech / AI
+Total professional experience: ${_expYears} years (March 2023 – present, current date ${new Date().toISOString().slice(0,7)})
 
 EXPERIENCE:
-1. Investobull Fintech Pvt Ltd — Software Developer (Mar 2023 – Present)
+1. Investobull Fintech Pvt Ltd — Software Developer (March 2023 – Present, ${_expYears}+ years)
    - Intraday Screener (FUT/OPT, Technical Analysis, Chart Patterns), 10,000+ users, 99.9% uptime
    - Custom Backtesting Engine with DSL grammar for trading strategies
    - AI Financial Chatbot using RAG + OpenAI: 85% accuracy, 70% speed improvement
    - Portfolio AI Analysis tool for personalized investment insights
    - Redis caching: 30% API latency reduction, 45% DB load reduction
    - Prometheus + Grafana + ELK Stack for production monitoring
-   Tech: Java, Spring Boot, Microservices, Redis, MySQL, MongoDB, Kafka, WebSocket, OpenAI, Docker, AWS
+   Tech: Java, Spring Boot, Microservices, Redis, MySQL, Azure SQL DB, Azure Cosmos DB, Azure Service Bus, MongoDB, Kafka, WebSocket, OpenAI, Docker, AWS
 
 2. JM Financial (Blinkx) — Backend Developer (Jun 2023 – Dec 2023)
    - User service & marketplace service for mobile trading insights platform
    - Broker integrations for order management and live data
-   - Hibernate ORM and MySQL query optimization
-   Tech: Java, Spring Boot, Microservices, Hibernate, MySQL, Swagger
+   - Hibernate ORM, SQL Server, T-SQL query optimisation
+   Tech: Java, Spring Boot, Microservices, Hibernate, MySQL, SQL Server, T-SQL, Swagger
 
 TECHNICAL SKILLS:
-- Backend: Java 8/11+, Spring Boot, Microservices, Node.js, Python, C++, REST APIs, WebSockets
-- Databases: MySQL, PostgreSQL, Redis, MongoDB, Hibernate ORM, SQL tuning
-- Infrastructure: AWS, Apache Kafka, RabbitMQ, Prometheus, Grafana, ELK Stack, Docker
+- Backend: Java 8/11+ (PRIMARY — ${_expYears}+ years), Spring Boot, Microservices, Node.js, Python, C++, REST APIs, WebSockets
+  NOTE: Java and C# share the same OOP paradigm; Aman's Java expertise is directly transferable to C#.
+- Databases: MySQL, PostgreSQL, SQL Server, T-SQL, Redis, MongoDB, Azure Cosmos DB, Hibernate ORM, SQL tuning
+- Cloud / Infra: AWS, Azure (Azure SQL DB, Azure Cosmos DB, Azure Service Bus, Azure Blob Storage, Azure EventHub-equivalent via Kafka), Apache Kafka, RabbitMQ, Prometheus, Grafana, ELK Stack, Docker
 - AI/ML: RAG architecture, OpenAI API, Vector databases, LLM integration, financial NLP
-- Core CS: System Design, Event-Driven Architecture, DSA, API Gateway, Distributed Systems
+- Core CS: System Design, Event-Driven Architecture, DSA, API Gateway, Distributed Systems, Observability/Telemetry pipelines
 - Frontend (light): React, Next.js
 - Tools: Git, Docker, Swagger, Postman, IntelliJ
 
@@ -46,10 +50,18 @@ EDUCATION: B.Tech Computer Science
 
 const PROMPT = (jd) => `You are a professional technical recruiter evaluating candidate fit.
 
-Analyze how well Aman Kumar matches the following job description. Be honest and precise.
+Analyze how well Aman Kumar matches the following job description.
+Use the attached resume PDF as the primary source of truth for his skills and experience.
+The supplementary profile below provides extra context.
 
-AMAN'S PROFILE:
+SUPPLEMENTARY PROFILE (use alongside resume):
 ${AMAN_PROFILE}
+
+IMPORTANT RULES:
+- Use the resume PDF as the main reference — it overrides the supplementary profile if there is any conflict.
+- Current date is ${new Date().toISOString().slice(0,7)}. Calculate experience duration from dates in the resume to TODAY.
+- Java expertise is DIRECTLY transferable to C# — do NOT list C# as a gap if Aman knows Java.
+- Only list something as a gap if it is genuinely absent from the resume.
 
 JOB DESCRIPTION:
 ${jd}
@@ -58,7 +70,7 @@ Return ONLY a valid JSON object (no markdown, no code blocks, no explanation). U
 {
   "score": <integer 0-100 representing overall match percentage>,
   "matched": [<array of 4-8 strings — specific skills/experiences Aman HAS that match the JD>],
-  "gaps": [<array of 2-6 strings — specific things the JD requires that Aman does NOT clearly have, each ending with ": can learn in X weeks/months">],
+  "gaps": [<array of 2-6 strings — things the JD requires that are genuinely absent, each ending with ": can learn in X weeks/months">],
   "summary": "<2-3 honest sentences summarizing fit, strengths for this role, and main gap>",
   "verdict": "<one of: Strong Match | Good Match | Moderate Match | Weak Match>"
 }`;
@@ -119,7 +131,23 @@ const JobMatcher = () => {
 
         try {
             const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
-            const res = await model.generateContent(PROMPT(jd));
+
+            // Fetch resume PDF and convert to base64
+            let contents;
+            try {
+                const pdfRes = await fetch('/Aman-kumar-Resume.pdf');
+                const pdfBuf = await pdfRes.arrayBuffer();
+                const base64 = btoa(String.fromCharCode(...new Uint8Array(pdfBuf)));
+                contents = [
+                    { inlineData: { mimeType: 'application/pdf', data: base64 } },
+                    { text: PROMPT(jd) },
+                ];
+            } catch {
+                // Fallback to text-only if PDF fetch fails
+                contents = [{ text: PROMPT(jd) }];
+            }
+
+            const res = await model.generateContent(contents);
             const raw = res.response.text().trim();
             const cleaned = raw.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
             const data = JSON.parse(cleaned);
