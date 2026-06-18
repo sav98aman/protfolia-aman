@@ -12,32 +12,12 @@ const Contact = React.lazy(() => import('./components/Contact'));
 const JobMatcher = React.lazy(() => import('./components/JobMatcher'));
 const BackgroundAnimation = React.lazy(() => import('./components/BackgroundAnimation'));
 
-import { AnimatePresence } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-const InvestorModal = React.lazy(() => import('./components/InvestorModal'));
 
 gsap.registerPlugin(ScrollTrigger);
 
 function App() {
-  const [isInvestorOpen, setIsInvestorOpen] = React.useState(window.location.hash === '#investors');
-
-  useEffect(() => {
-    const handleHashChange = () => {
-      setIsInvestorOpen(window.location.hash === '#investors');
-    };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
-
-  useEffect(() => {
-    if (isInvestorOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-  }, [isInvestorOpen]);
 
   useEffect(() => {
     // Smooth intro for sections
@@ -101,18 +81,6 @@ function App() {
         <div id="contact" className="section-fade">
           <Contact />
         </div>
-
-        <AnimatePresence>
-          {isInvestorOpen && (
-            <InvestorModal
-              isOpen={isInvestorOpen}
-              onClose={() => {
-                setIsInvestorOpen(false);
-                window.location.hash = '';
-              }}
-            />
-          )}
-        </AnimatePresence>
       </React.Suspense>
 
       <footer className="py-24 border-t border-border/20 text-center relative overflow-hidden">

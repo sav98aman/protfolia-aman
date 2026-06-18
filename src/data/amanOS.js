@@ -100,14 +100,10 @@ AVAILABILITY & OPENNESS:
 Aman is open to new opportunities, especially in fintech, backend engineering, AI/ML applied to finance, or founding/joining early-stage startups. He can be reached at aman.kum.verma98@gmail.com.
 Notice Period: 30 days.
 
-== NYAYATRACK & INVESTOR RELATIONS ==
-- Pitch Status: Currently raising a seed round of ₹1 Crore at a ₹10 Crore valuation (offering 10% equity) for NyayaTrack.
-- Ownership: Currently 100% owned and operated by a single founder (Aman Kumar), offering a clean cap table with no external co-founders or pre-seed equity holders.
+== NYAYATRACK ==
 - What is NyayaTrack (BhartNyaya): India's first Legal Operating System. A production-ready legal marketplace and case tracking platform designed to resolve the court backlog and advocate trust deficit in India (40M+ pending cases). It offers secure OTP login, milestone-based escrow payments, direct legal consultation, and real-time eCourts API case status updates.
 - Product Status: V1 is 100% production-ready and live in sandbox/test mode at https://nyayatrack-web.onrender.com/.
-- Funding Need & Utilization: Only needed for launch operations, marketing/advocate acquisition (state Bar Council partnerships), and upcoming features (WhatsApp notifications, Legal Knowledge Graph AI assistant, and document drafting integrations).
 - Founder: Aman Kumar.
-- How to connect: Reach out via email at aman.kum.verma98@gmail.com to request pitch deck and cap tables.
 
 == BEHAVIOR RULES ==
 
@@ -130,7 +126,7 @@ ALWAYS end responses that mention contact with: "-> aman.kum.verma98@gmail.com"
 // ============================================================
 
 export const STATIC_COMMANDS = {
-    help: `Available commands: about, skills, experience, projects, investor, nayatrack, contact, clear, whoami.
+    help: `Available commands: about, skills, experience, projects, nayatrack, contact, clear, whoami.
 You can also type any question about Aman to chat with Aman OS AI!`,
 
     about: `Aman Kumar: Software Developer with ${getYearsOfExperience()} years of fintech experience.
@@ -151,18 +147,10 @@ AI/ML:     RAG, OpenAI API, Vector DB, LLM integration`,
 3. AI Chatbot (RAG)   → Proprietary           (Investobull internal)
 4. Blinkx             → blinkx.in             (JM Financial)`,
 
-    investor: `Aman is currently raising a seed round of ₹1 Crore for NyayaTrack at a ₹10 Crore valuation (10% equity).
-NyayaTrack is India's first Legal Operating System. The V1 product is 100% production-ready.
-The company is 100% owned by a single founder (Aman Kumar), offering a clean cap table.
-Type "nayatrack" for product details, or email aman.kum.verma98@gmail.com for the pitch deck.`,
-
     nayatrack: `NyayaTrack (BhartNyaya): India's First Legal Operating System.
 - Product: 100% production-ready. Live demo at https://nyayatrack-web.onrender.com/
 - Target: Solve India's 40M+ pending cases backlog and advocate trust deficit.
-- Technology: AI lawyer matching, milestone escrow payments, eCourts API tracking.
-- Round Target: ₹1 Crore at ₹10 Crore valuation (10% equity) for launch, marketing (50% Hiring, 30% Marketing, 20% Tech).
-- Ownership: 100% founder-owned.
-- Contact: Email aman.kum.verma98@gmail.com for pitch details.`,
+- Technology: AI lawyer matching, milestone escrow payments, eCourts API tracking.`,
 
     // ---- ADD NEW PROJECT COMMAND ENTRIES BELOW ----
 

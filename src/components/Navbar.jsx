@@ -9,7 +9,6 @@ const Navbar = () => {
         { name: 'Experience', href: '#experience' },
         { name: 'Skills', href: '#skills' },
         { name: 'Projects', href: '#projects' },
-        { name: 'Investors', href: '#investors' },
         { name: 'Contact', href: '#contact' },
     ];
 
