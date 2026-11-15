@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Terminal as TerminalIcon } from 'lucide-react';
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { SYSTEM_INSTRUCTION, STATIC_COMMANDS } from '../data/amanOS';
+import { SYSTEM_INSTRUCTION, getSystemInstruction, STATIC_COMMANDS } from '../data/amanOS';
 
 const genAI = new GoogleGenerativeAI(import.meta.env.VITE_GEMINI_API_KEY || '');
 
@@ -31,6 +31,15 @@ const Terminal = () => {
             return;
         }
 
+        if (trimmedInput === 'admin') {
+            window.dispatchEvent(new CustomEvent('open-admin-portal'));
+            setHistory(prev => [...prev, {
+                type: 'system',
+                content: '[Aman OS] Launching Admin Resume Control Portal...\nEnter your passcode in the admin modal.'
+            }]);
+            return;
+        }
+
         if (STATIC_COMMANDS[trimmedInput]) {
             setHistory(prev => [...prev, { type: 'system', content: STATIC_COMMANDS[trimmedInput] }]);
             return;
@@ -40,7 +49,7 @@ const Terminal = () => {
         try {
             const model = genAI.getGenerativeModel({
                 model: 'gemini-2.5-flash',
-                systemInstruction: SYSTEM_INSTRUCTION,
+                systemInstruction: getSystemInstruction(),
             });
             const result = await model.generateContent(currentInput);
             setHistory(prev => [...prev, { type: 'system', content: result.response.text() }]);

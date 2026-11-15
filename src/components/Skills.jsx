@@ -26,12 +26,12 @@ const skillCategories = [
     {
         title: "Infrastructure & Tools",
         icon: <Cloud className="text-secondary" />,
-        skills: ["AWS", "Kafka", "RabbitMQ", "Prometheus", "Grafana", "ELK Stack"]
+        skills: ["Kubernetes (K8s)", "Docker", "AWS", "Kafka", "Prometheus", "Grafana", "ELK Stack"]
     },
     {
-        title: "Core Engineering",
+        title: "Core Engineering & DSA",
         icon: <Cpu className="text-emerald-500" />,
-        skills: ["System Design", "Event-Driven Arch", "DSA", "API Gateways", "REST/WebSockets"]
+        skills: ["System Design", "Event-Driven Arch", "DSA (LeetCode: AMAN9852)", "API Gateways", "Concurrency & Low-Latency", "REST/WebSockets"]
     }
 ];
 

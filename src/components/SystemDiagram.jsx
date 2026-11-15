@@ -256,7 +256,7 @@ const SystemDiagram = () => {
                 </div>
 
                 {/* Diagram Container */}
-                <div className="glass-morphism rounded-[2.5rem] p-8 md:p-12 border border-border/30 shadow-2xl relative min-h-[500px] flex flex-col justify-between">
+                <div className="glass-morphism rounded-3xl md:rounded-[2.5rem] p-4 sm:p-8 md:p-12 border border-border/30 shadow-2xl relative min-h-[500px] flex flex-col justify-between">
                     
                     {/* Active Architecture Summary */}
                     <div className="mb-8 text-center md:text-left">

@@ -33,7 +33,7 @@ public class ScreenerParser {
                         </div>
                         <h2 className="text-4xl font-bold mb-6">Solving <span className="text-gradient">Complex Problems</span></h2>
                         <p className="text-foreground/60 text-lg mb-8 leading-relaxed">
-                            I specialize in building custom engines for complex financial data. At Investobull, I architected a **custom grammar engine** that allowed users to write technical strategies in plain English (LL-Parser based).
+                            I specialize in building custom engines for complex financial data. At Investobull, I architected a <strong className="text-foreground font-semibold">custom grammar engine</strong> that allowed users to write technical strategies in plain English (LL-Parser based).
                         </p>
 
                         <div className="space-y-6">
@@ -69,7 +69,7 @@ public class ScreenerParser {
                                 </div>
                                 <span className="text-[10px] font-mono text-foreground/30 uppercase">ScreenerParser.java</span>
                             </div>
-                            <div className="p-8 font-mono text-sm overflow-x-auto text-foreground/80 leading-relaxed custom-scrollbar">
+                            <div className="p-4 sm:p-6 md:p-8 font-mono text-xs sm:text-sm overflow-x-auto text-foreground/80 leading-relaxed custom-scrollbar">
                                 <pre>
                                     <code>{codeSnippet}</code>
                                 </pre>

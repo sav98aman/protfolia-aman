@@ -5,9 +5,24 @@ import TypeWriterHeader from './TypeWriterHeader';
 
 const experiences = [
     {
+        company: "Accenture Solutions Pvt Ltd",
+        role: "Software Engineer",
+        period: "03/2026 – Present",
+        location: "Bengaluru, India",
+        url: "https://www.accenture.com/",
+        description: "Engineering resilient, enterprise-scale backend microservices and core banking integrations for the AIB (Allied Irish Banks) digital banking project.",
+        highlights: [
+            "Architected and deployed secure, high-throughput microservices for AIB Banking operations.",
+            "Designed event-driven transaction streaming pipelines using Spring Boot and Apache Kafka.",
+            "Engineered distributed caching with Redis and database query tuning for mission-critical banking workloads.",
+            "Enforced strict financial compliance, data encryption standards, and automated CI/CD deployment pipelines."
+        ],
+        tech: ["Java 11+", "Spring Boot", "Microservices", "AIB Banking APIs", "Kafka", "Kubernetes (K8s)", "Docker", "PostgreSQL", "Redis", "AWS / Cloud"]
+    },
+    {
         company: "Investobull Fintech Pvt Ltd",
         role: "Software Developer",
-        period: "03/2023 – Present",
+        period: "03/2023 – 02/2026",
         location: "Hyderabad",
         url: "https://investobull.com/",
         description: "Developing and maintaining scalable backend systems for intraday trading, technical analysis, and AI-powered fintech solutions.",
@@ -18,7 +33,7 @@ const experiences = [
             "Implemented robust monitoring with Prometheus + Grafana and ELK stack for high-volume systems (10k+ users).",
             "Refactored backend architecture with Redis caching, reducing API response times by 30%."
         ],
-        tech: ["Java", "Python", , "FastAPI", "Spring Boot", "MySQL", "Redis", "Kafka", "Prometheus", "Grafana", "OpenAI", "ELK"]
+        tech: ["Java", "Python", "FastAPI", "Spring Boot", "MySQL", "Redis", "Kafka", "Kubernetes (K8s)", "Docker", "Prometheus", "Grafana", "OpenAI", "ELK"]
     },
     {
         company: "JM Financial (Blinkx) – Investobull Fintech Pvt Ltd",

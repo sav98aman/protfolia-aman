@@ -3,18 +3,26 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { Briefcase, CheckCircle, BookOpen, Loader, Sparkles, RotateCcw, Upload, FileText, X } from 'lucide-react';
 import TypeWriterHeader from './TypeWriterHeader';
+import { getResumeUrl } from '../lib/resumeConfig';
+import { getExperienceStats } from '../lib/utils';
 
 const genAI = new GoogleGenerativeAI(import.meta.env.VITE_GEMINI_API_KEY || '');
 
-const _expYears = Math.floor((new Date() - new Date('2023-03-01')) / (1000 * 60 * 60 * 24 * 365.25));
+const stats = getExperienceStats();
+const _expYears = stats.roundedYears; // 4 years (dynamically rounded to 4+ years)
 
 const AMAN_PROFILE = `
 Name: Aman Kumar
 Role: Software Developer — Backend / Fintech / AI
-Total professional experience: ${_expYears} years (March 2023 – present, current date ${new Date().toISOString().slice(0,7)})
+Total professional experience: ${_expYears} years (${_expYears}+ years, March 2023 – present, current date ${new Date().toISOString().slice(0,7)})
 
 EXPERIENCE:
-1. Investobull Fintech Pvt Ltd — Software Developer (March 2023 – Present, ${_expYears}+ years)
+1. Accenture Solutions Pvt Ltd — Software Engineer (March 2026 – Present)
+   - Enterprise banking microservices for AIB (Allied Irish Banks) digital banking project
+   - Secure banking APIs, distributed transaction pipelines, Kafka event streaming, cloud deployments
+   Tech: Java 11+, Spring Boot, Microservices, AIB Banking APIs, Kafka, PostgreSQL, Redis, Docker, AWS / Cloud
+
+2. Investobull Fintech Pvt Ltd — Software Developer (March 2023 – February 2026)
    - Intraday Screener (FUT/OPT, Technical Analysis, Chart Patterns), 10,000+ users, 99.9% uptime
    - Custom Backtesting Engine with DSL grammar for trading strategies
    - AI Financial Chatbot using RAG + OpenAI: 85% accuracy, 70% speed improvement
@@ -23,7 +31,7 @@ EXPERIENCE:
    - Prometheus + Grafana + ELK Stack for production monitoring
    Tech: Java, Spring Boot, Microservices, Redis, MySQL, Azure SQL DB, Azure Cosmos DB, Azure Service Bus, MongoDB, Kafka, WebSocket, OpenAI, Docker, AWS
 
-2. JM Financial (Blinkx) — Backend Developer (Jun 2023 – Dec 2023)
+3. JM Financial (Blinkx) — Backend Developer (Jun 2023 – Dec 2023)
    - User service & marketplace service for mobile trading insights platform
    - Broker integrations for order management and live data
    - Hibernate ORM, SQL Server, T-SQL query optimisation
@@ -33,17 +41,20 @@ TECHNICAL SKILLS:
 - Backend: Java 8/11+ (PRIMARY — ${_expYears}+ years), Spring Boot, Microservices, Node.js, Python, C++, REST APIs, WebSockets
   NOTE: Java and C# share the same OOP paradigm; Aman's Java expertise is directly transferable to C#.
 - Databases: MySQL, PostgreSQL, SQL Server, T-SQL, Redis, MongoDB, Azure Cosmos DB, Hibernate ORM, SQL tuning
-- Cloud / Infra: AWS, Azure (Azure SQL DB, Azure Cosmos DB, Azure Service Bus, Azure Blob Storage, Azure EventHub-equivalent via Kafka), Apache Kafka, RabbitMQ, Prometheus, Grafana, ELK Stack, Docker
+- Cloud / Infra: Kubernetes (K8s), Docker, AWS (EKS/ECS/RDS), Azure (AKS, Azure SQL DB, Azure Cosmos DB, Azure Service Bus), Apache Kafka, RabbitMQ, Prometheus, Grafana, ELK Stack, CI/CD
 - AI/ML: RAG architecture, OpenAI API, Vector databases, LLM integration, financial NLP
 - Core CS: System Design, Event-Driven Architecture, DSA, API Gateway, Distributed Systems, Observability/Telemetry pipelines
 - Frontend (light): React, Next.js
 - Tools: Git, Docker, Swagger, Postman, IntelliJ
 
 PROJECTS:
-1. Live GMP — Real-time IPO Grey Market Premium Tracker (livegmp.com) — solo-built, Next.js, SEO-optimized
-2. Intraday Screener — Real-time FUT/OPT screener (intradayscreener.com) — 10k+ users, WebSocket alerts
-3. AI Financial Chatbot (RAG) — OpenAI + Vector DB, internal Investobull product
-4. Blinkx — Backend for JM Financial mobile trading platform (blinkx.in)
+1. JobTrack AI — Application Intelligence & Pipeline OS (github.com/sav98aman/jobtrack-ai) — AI ATS alignment & career pipeline
+2. Live GMP — Real-time IPO Grey Market Premium Tracker (livegmp.com) — solo-built, Next.js, SEO-optimized
+3. Intraday Screener — Real-time FUT/OPT screener (intradayscreener.com) — 10k+ users, WebSocket alerts
+4. AI Financial Chatbot (RAG) — OpenAI + Vector DB, internal Investobull product
+5. Blinkx — Backend for JM Financial mobile trading platform (blinkx.in)
+
+LeetCode: leetcode.com/u/AMAN9852/ (DSA, Problem Solving, High Concurrency)
 
 EDUCATION: B.Tech Computer Science
 `;
@@ -132,17 +143,25 @@ const JobMatcher = () => {
         try {
             const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
 
-            // Fetch resume PDF and convert to base64
+            // Fetch active resume PDF and convert to base64 safely (chunked to prevent call-stack overflow)
             let contents;
             try {
-                const pdfRes = await fetch('/Aman-kumar-Resume.pdf');
+                const activeUrl = getResumeUrl();
+                const pdfRes = await fetch(activeUrl);
                 const pdfBuf = await pdfRes.arrayBuffer();
-                const base64 = btoa(String.fromCharCode(...new Uint8Array(pdfBuf)));
+                const uint8 = new Uint8Array(pdfBuf);
+                let binary = '';
+                const chunkSize = 8192;
+                for (let i = 0; i < uint8.length; i += chunkSize) {
+                    binary += String.fromCharCode.apply(null, uint8.subarray(i, i + chunkSize));
+                }
+                const base64 = btoa(binary);
                 contents = [
                     { inlineData: { mimeType: 'application/pdf', data: base64 } },
                     { text: PROMPT(jd) },
                 ];
-            } catch {
+            } catch (pdfErr) {
+                console.warn('PDF fetch or parse failed, falling back to text profile:', pdfErr);
                 // Fallback to text-only if PDF fetch fails
                 contents = [{ text: PROMPT(jd) }];
             }
@@ -307,7 +326,7 @@ We are looking for a Senior Backend Engineer with experience in Java, Spring Boo
                                     className="glass-morphism rounded-3xl p-6 border border-border/30 space-y-6"
                                 >
                                     {/* Score + Verdict */}
-                                    <div className="flex items-center gap-6">
+                                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
                                         <ScoreRing score={result.score} />
                                         <div className="flex-1">
                                             <span className={`inline-block px-3 py-1 rounded-full border text-xs font-bold uppercase tracking-wider mb-2 ${verdictColor[result.verdict] || verdictColor['Moderate Match']}`}>
