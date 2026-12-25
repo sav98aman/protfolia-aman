@@ -218,7 +218,7 @@ const SystemDiagram = () => {
     const currentData = ARCHITECTURES[activeArch];
 
     return (
-        <section id="system" className="py-24 px-6 bg-background relative overflow-hidden">
+        <section id="system" className="py-24 px-6 relative overflow-hidden">
             <div className="max-w-7xl mx-auto">
                 {/* Header */}
                 <div className="text-center mb-10">

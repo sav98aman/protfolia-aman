@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 
 const STORAGE_KEY = 'aman_portfolio_resume_config';
-export const DEFAULT_RESUME_URL = '/Aman-kumar-Resume.pdf';
+export const DEFAULT_RESUME_URL = '/Aman-kumar-Resume.pdf?v=20261225';
 
 /**
  * Get current resume configuration from localStorage or default

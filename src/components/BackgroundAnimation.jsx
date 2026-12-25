@@ -16,14 +16,15 @@ const BackgroundAnimation = () => {
         window.addEventListener("resize", resize);
 
         const COLORS = ["#3b82f6", "#06b6d4"];
-        const count = 45;
+        const count = Math.min(75, Math.max(45, Math.floor((canvas.width * canvas.height) / 22000)));
+        const maxDist = 160;
 
         const dots = Array.from({ length: count }, () => ({
             x: Math.random() * canvas.width,
             y: Math.random() * canvas.height,
             vx: (Math.random() - 0.5) * 0.8,
             vy: (Math.random() - 0.5) * 0.8,
-            r: Math.random() * 2 + 1,
+            r: Math.random() * 2 + 1.2,
             color: COLORS[Math.floor(Math.random() * COLORS.length)],
         }));
 
@@ -36,8 +37,8 @@ const BackgroundAnimation = () => {
                     const dx = dots[i].x - dots[j].x;
                     const dy = dots[i].y - dots[j].y;
                     const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 150) {
-                        const alpha = 0.35 * (1 - dist / 150);
+                    if (dist < maxDist) {
+                        const alpha = 0.4 * (1 - dist / maxDist);
                         const grad = ctx.createLinearGradient(
                             dots[i].x, dots[i].y, dots[j].x, dots[j].y
                         );
@@ -45,7 +46,7 @@ const BackgroundAnimation = () => {
                         grad.addColorStop(1, dots[j].color + Math.round(alpha * 255).toString(16).padStart(2, '0'));
                         ctx.beginPath();
                         ctx.strokeStyle = grad;
-                        ctx.lineWidth = 0.8;
+                        ctx.lineWidth = 1;
                         ctx.moveTo(dots[i].x, dots[i].y);
                         ctx.lineTo(dots[j].x, dots[j].y);
                         ctx.stroke();
@@ -80,7 +81,7 @@ const BackgroundAnimation = () => {
     return (
         <canvas
             ref={canvasRef}
-            className="fixed inset-0 -z-50 pointer-events-none"
+            className="fixed inset-0 z-0 pointer-events-none"
         />
     );
 };
