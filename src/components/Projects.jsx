@@ -53,18 +53,18 @@ const projects = [
 
 const Projects = () => {
     return (
-        <section id="projects" className="py-24 px-6">
+        <section id="projects" className="py-16 sm:py-24 px-4 sm:px-6">
             <div className="max-w-6xl mx-auto">
-                <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                     >
                         <TypeWriterHeader
                             text="Featured Projects"
-                            className="text-4xl md:text-5xl font-extrabold mb-4"
+                            className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4"
                         />
-                        <p className="text-foreground/40 max-w-xl">
+                        <p className="text-foreground/40 text-sm sm:text-base max-w-xl">
                             Selected works focusing on high-scale systems and intelligent financial solutions.
                         </p>
                     </motion.div>
@@ -75,13 +75,13 @@ const Projects = () => {
                         rel="noopener noreferrer"
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
-                        className="px-6 py-2 glass rounded-full text-sm font-medium hover:bg-surface-lighter transition-colors flex items-center gap-2 text-foreground/80 hover:text-foreground"
+                        className="px-6 py-2 glass rounded-full text-sm font-medium hover:bg-surface-lighter transition-colors flex items-center gap-2 text-foreground/80 hover:text-foreground self-start md:self-auto shrink-0"
                     >
                         <Github size={18} /> View GitHub
                     </motion.a>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
                     {projects.map((project, idx) => (
                         <motion.div
                             key={idx}
@@ -108,16 +108,16 @@ const Projects = () => {
                             </div>
 
                             {/* Project Content */}
-                            <div className="p-6">
-                                <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors">
+                            <div className="p-4 sm:p-6">
+                                <h3 className="text-lg sm:text-xl font-bold mb-2.5 sm:mb-3 group-hover:text-primary transition-colors">
                                     {project.title}
                                 </h3>
-                                <p className="text-foreground/50 text-sm mb-6 line-clamp-2">
+                                <p className="text-foreground/50 text-sm mb-5 sm:mb-6 line-clamp-3 sm:line-clamp-2">
                                     {project.description}
                                 </p>
 
                                 {/* Growth Stats */}
-                                <div className="flex flex-wrap gap-2 mb-6">
+                                <div className="flex flex-wrap gap-2 mb-5 sm:mb-6">
                                     {project.stats.map((stat, i) => (
                                         <div key={i} className="flex items-center gap-1.5 px-2 py-1 bg-emerald-500/5 rounded border border-emerald-500/10 text-[10px] text-emerald-500 font-medium">
                                             <Zap size={10} /> {stat}
@@ -125,13 +125,13 @@ const Projects = () => {
                                     ))}
                                 </div>
 
-                                <div className="flex items-center justify-between mt-auto pt-4 border-t border-border/30">
-                                    <div className="flex gap-2">
+                                <div className="flex flex-wrap items-center justify-between gap-3 mt-auto pt-4 border-t border-border/30">
+                                    <div className="flex flex-wrap gap-2">
                                         {project.tags.slice(0, 3).map((tag, i) => (
                                             <span key={i} className="text-[10px] text-foreground/30">{tag}</span>
                                         ))}
                                     </div>
-                                    <div className="flex gap-3">
+                                    <div className="flex gap-3 shrink-0">
                                         <motion.a whileHover={{ y: -2 }} href={project.links.github} className="text-foreground/40 hover:text-foreground">
                                             <Github size={18} />
                                         </motion.a>

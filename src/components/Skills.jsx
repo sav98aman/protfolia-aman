@@ -37,19 +37,19 @@ const skillCategories = [
 
 const Skills = () => {
     return (
-        <section id="skills" className="py-24 px-6 bg-surface/20">
+        <section id="skills" className="py-16 sm:py-24 px-4 sm:px-6 bg-surface/20">
             <div className="max-w-6xl mx-auto">
-                <div className="text-center mb-16">
+                <div className="text-center mb-12 sm:mb-16">
                     <TypeWriterHeader
                         text="Technical Arsenal"
-                        className="text-4xl md:text-5xl font-extrabold mb-4"
+                        className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4"
                     />
-                    <p className="text-foreground/40 max-w-xl mx-auto">
+                    <p className="text-foreground/40 text-sm sm:text-base max-w-xl mx-auto">
                         A comprehensive stack focused on building resilient, high-volume fintech systems.
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                     {skillCategories.map((cat, idx) => (
                         <motion.div
                             key={idx}
@@ -57,7 +57,7 @@ const Skills = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ delay: idx * 0.1 }}
                             whileHover={{ y: -5 }}
-                            className="glass p-8 rounded-2xl border border-border/50 hover:border-primary/40 transition-all group"
+                            className="glass p-5 sm:p-8 rounded-2xl border border-border/50 hover:border-primary/40 transition-all group"
                         >
                             <div className="mb-6 p-3 bg-surface rounded-xl w-fit group-hover:scale-110 transition-transform">
                                 {cat.icon}

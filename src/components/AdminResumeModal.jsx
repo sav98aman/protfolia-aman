@@ -144,21 +144,21 @@ const AdminResumeModal = ({ isOpen, onClose }) => {
 
             return (
                 <AnimatePresence>
-                    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+                    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95, y: 20 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                            className="relative w-full max-w-2xl bg-surface/95 border border-border/80 rounded-3xl p-5 sm:p-8 shadow-2xl max-h-[92vh] overflow-y-auto custom-scrollbar font-sans text-foreground"
+                            className="relative w-full max-w-2xl bg-surface/95 border border-border/80 rounded-3xl p-4 sm:p-8 shadow-2xl max-h-[92dvh] overflow-y-auto custom-scrollbar font-sans text-foreground"
                         >
                             {/* Header bar */}
-                            <div className="flex items-center justify-between pb-4 border-b border-border/40 mb-6">
-                                <div className="flex items-center gap-3">
-                                    <div className="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/20">
+                            <div className="flex items-start sm:items-center justify-between gap-3 pb-4 border-b border-border/40 mb-5 sm:mb-6">
+                                <div className="flex items-start sm:items-center gap-3 min-w-0">
+                                    <div className="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/20 shrink-0">
                                         <Shield size={22} />
                                     </div>
-                                    <div>
-                                        <h2 className="text-xl font-bold flex items-center gap-2">
+                                    <div className="min-w-0">
+                                        <h2 className="text-base sm:text-xl font-bold flex flex-wrap items-center gap-2">
                                             Admin Resume Control
                                             <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 uppercase">
                                                 Private
@@ -223,13 +223,13 @@ const AdminResumeModal = ({ isOpen, onClose }) => {
                                 <div className="space-y-6">
                                     {/* Current Status Box */}
                                     <div className="glass-morphism p-4 rounded-2xl border border-border/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                                        <div className="flex items-center gap-3">
-                                            <div className="p-3 bg-primary/10 rounded-xl text-primary">
+                                        <div className="flex items-center gap-3 min-w-0">
+                                            <div className="p-3 bg-primary/10 rounded-xl text-primary shrink-0">
                                                 <FileText size={22} />
                                             </div>
-                                            <div>
-                                                <div className="flex items-center gap-2">
-                                                    <span className="font-bold text-sm">{filename}</span>
+                                            <div className="min-w-0">
+                                                <div className="flex flex-wrap items-center gap-2">
+                                                    <span className="font-bold text-sm truncate max-w-full">{filename}</span>
                                                     {isCustom ? (
                                                         <span className="text-[10px] bg-accent/10 text-accent px-2 py-0.5 rounded-full border border-accent/20 font-mono">
                                                             {source === 'cloud_url' ? 'Cloud URL' : 'Uploaded PDF'}
@@ -246,7 +246,7 @@ const AdminResumeModal = ({ isOpen, onClose }) => {
                                             </div>
                                         </div>
 
-                                        <div className="flex items-center gap-2">
+                                        <div className="flex flex-wrap items-center gap-2 shrink-0">
                                             <a
                                                 href={resumeUrl}
                                                 target="_blank"
@@ -286,17 +286,17 @@ const AdminResumeModal = ({ isOpen, onClose }) => {
                                             <Link2 size={14} className="text-primary" />
                                             Option 1: Set Remote Cloud Resume URL
                                         </label>
-                                        <div className="flex gap-2">
+                                        <div className="flex flex-col sm:flex-row gap-2">
                                             <input
                                                 type="url"
                                                 value={cloudInput}
                                                 onChange={(e) => setCloudInput(e.target.value)}
                                                 placeholder="Paste direct PDF link (Google Drive, Cloudinary, AWS S3, Dropbox, Supabase...)"
-                                                className="flex-1 bg-surface-lighter border border-border/50 rounded-xl px-4 py-2.5 text-xs text-foreground placeholder:text-foreground/30 focus:outline-none focus:border-primary transition-all font-mono"
+                                                className="flex-1 min-w-0 bg-surface-lighter border border-border/50 rounded-xl px-4 py-2.5 text-base sm:text-xs text-foreground placeholder:text-foreground/30 focus:outline-none focus:border-primary transition-all font-mono"
                                             />
                                             <button
                                                 type="submit"
-                                                className="px-5 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-primary/20 whitespace-nowrap"
+                                                className="px-5 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-primary/20 whitespace-nowrap shrink-0"
                                             >
                                                 Save Link
                                             </button>
@@ -334,7 +334,7 @@ const AdminResumeModal = ({ isOpen, onClose }) => {
 
                                     {/* Reset to Default */}
                                     {isCustom && (
-                                        <div className="pt-2 border-t border-border/30 flex justify-between items-center">
+                                        <div className="pt-2 border-t border-border/30 flex flex-col sm:flex-row sm:justify-between items-start sm:items-center gap-2">
                                             <span className="text-xs text-foreground/40">Custom resume is active.</span>
                                             <button
                                                 onClick={handleReset}

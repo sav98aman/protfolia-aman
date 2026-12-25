@@ -218,14 +218,14 @@ const SystemDiagram = () => {
     const currentData = ARCHITECTURES[activeArch];
 
     return (
-        <section id="system" className="py-24 px-6 relative overflow-hidden">
+        <section id="system" className="py-16 sm:py-24 px-4 sm:px-6 relative overflow-hidden">
             <div className="max-w-7xl mx-auto">
                 {/* Header */}
                 <div className="text-center mb-10">
                     <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-mono uppercase tracking-widest mb-6">
                         System Designs
                     </span>
-                    <h2 className="text-4xl md:text-5xl font-black mb-4">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-4">
                         Backend <span className="text-gradient">Architectures</span>
                     </h2>
                     <p className="text-foreground/40 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
@@ -234,13 +234,13 @@ const SystemDiagram = () => {
                 </div>
 
                 {/* Tab Controls */}
-                <div className="flex justify-center mb-12">
-                    <div className="glass rounded-full p-1.5 flex gap-1 sm:gap-2 max-w-full overflow-x-auto custom-scrollbar">
+                <div className="flex justify-center mb-8 sm:mb-12">
+                    <div className="glass rounded-full p-1.5 flex flex-nowrap gap-1 sm:gap-2 max-w-full overflow-x-auto custom-scrollbar">
                         {Object.values(ARCHITECTURES).map((arch) => (
                             <button
                                 key={arch.id}
                                 onClick={() => handleTabClick(arch.id)}
-                                className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-300 cursor-pointer shrink-0 uppercase tracking-wider ${
+                                className={`px-3 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-bold transition-all duration-300 cursor-pointer shrink-0 uppercase tracking-wider ${
                                     activeArch === arch.id
                                         ? 'bg-primary text-white shadow-lg shadow-primary/20'
                                         : 'text-foreground/40 hover:text-foreground/70'
@@ -256,11 +256,11 @@ const SystemDiagram = () => {
                 </div>
 
                 {/* Diagram Container */}
-                <div className="glass-morphism rounded-3xl md:rounded-[2.5rem] p-4 sm:p-8 md:p-12 border border-border/30 shadow-2xl relative min-h-[500px] flex flex-col justify-between">
+                <div className="glass-morphism rounded-3xl md:rounded-[2.5rem] p-4 sm:p-8 md:p-12 border border-border/30 shadow-2xl relative min-h-[380px] md:min-h-[500px] flex flex-col justify-between">
                     
                     {/* Active Architecture Summary */}
-                    <div className="mb-8 text-center md:text-left">
-                        <h3 className="text-xl font-bold mb-1 text-primary">{currentData.title}</h3>
+                    <div className="mb-6 sm:mb-8 text-center md:text-left">
+                        <h3 className="text-lg sm:text-xl font-bold mb-1 text-primary">{currentData.title}</h3>
                         <p className="text-xs text-foreground/50 leading-relaxed max-w-2xl">{currentData.description}</p>
                     </div>
 
@@ -272,7 +272,7 @@ const SystemDiagram = () => {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -10 }}
                             transition={{ duration: 0.3 }}
-                            className="flex flex-wrap md:flex-nowrap items-center justify-center gap-2 md:gap-0 overflow-x-auto py-4 custom-scrollbar"
+                            className="flex flex-nowrap items-center justify-start md:justify-center gap-1 md:gap-0 overflow-x-auto py-4 px-1 custom-scrollbar"
                         >
                             {/* 1. Clients */}
                             <div className="flex flex-col items-center gap-4 justify-center shrink-0">
@@ -367,7 +367,7 @@ const SystemDiagram = () => {
                 </div>
 
                 {/* Performance stats cards */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8 mt-8 sm:mt-12">
                     {[
                         { color: 'border-primary', title: 'High Availability', body: 'Distributed systems deployed across redundant cloud containers (AWS/GCP) with sub-second health alerting.' },
                         { color: 'border-accent', title: 'Telemetry & Profiling', body: 'Structured trace logging and execution metrics monitored in real-time using Prometheus, Grafana, and Langfuse.' },

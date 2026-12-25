@@ -179,11 +179,11 @@ const Contact = () => {
     const isLoading = status === 'loading';
 
     return (
-        <section id="contact" className="py-24 px-6 relative overflow-hidden bg-surface/10">
+        <section id="contact" className="py-16 sm:py-24 px-4 sm:px-6 relative overflow-hidden bg-surface/10">
             <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-border/50 to-transparent" />
 
             <div className="max-w-6xl mx-auto">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
 
                     {/* Left — info */}
                     <motion.div
@@ -191,34 +191,34 @@ const Contact = () => {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                     >
-                        <TypeWriterHeader text="Let's Connect" className="text-4xl md:text-5xl font-extrabold mb-6" />
-                        <p className="text-foreground/60 text-lg mb-10 max-w-lg leading-relaxed">
+                        <TypeWriterHeader text="Let's Connect" className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-5 sm:mb-6" />
+                        <p className="text-foreground/60 text-base sm:text-lg mb-8 sm:mb-10 max-w-lg leading-relaxed">
                             I'm open to discussing new opportunities, distributed backend architectures, and
                             high-performance fintech systems. Reach out directly and I'll get back to you within 24 hours.
                         </p>
 
-                        <div className="space-y-4">
+                        <div className="space-y-3 sm:space-y-4">
                             {contactLinks.map((link, i) => (
-                                <div key={i} className="flex items-center justify-between p-4 bg-surface/60 rounded-2xl border border-border/50 hover:border-primary/50 transition-all shadow-md group">
+                                <div key={i} className="flex items-center justify-between gap-2 p-3 sm:p-4 bg-surface/60 rounded-2xl border border-border/50 hover:border-primary/50 transition-all shadow-md group">
                                     <a
                                         href={link.href}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex items-center gap-4 flex-1 min-w-0"
+                                        className="flex items-center gap-2.5 sm:gap-4 flex-1 min-w-0"
                                     >
-                                        <div className="p-3 bg-surface rounded-xl border border-border/40 group-hover:border-primary/40 text-foreground group-hover:scale-110 transition-all shrink-0">
+                                        <div className="p-2.5 sm:p-3 bg-surface rounded-xl border border-border/40 group-hover:border-primary/40 text-foreground group-hover:scale-110 transition-all shrink-0">
                                             {link.icon}
                                         </div>
                                         <div className="min-w-0">
                                             <div className="text-[10px] font-mono text-foreground/40 uppercase tracking-widest">{link.name}</div>
-                                            <div className="text-sm sm:text-base font-bold text-foreground/80 group-hover:text-primary transition-colors truncate">{link.value}</div>
+                                            <div className="text-xs sm:text-base font-bold text-foreground/80 group-hover:text-primary transition-colors truncate">{link.value}</div>
                                         </div>
                                     </a>
 
                                     <button
                                         onClick={(e) => copyToClipboard(e, link.name, link.copyValue)}
                                         title={`Copy ${link.name} to clipboard`}
-                                        className="px-3 py-1.5 glass hover:bg-surface-lighter rounded-lg text-xs font-mono text-foreground/60 hover:text-primary transition-colors flex items-center gap-1.5 shrink-0 ml-3"
+                                        className="px-2.5 sm:px-3 py-1.5 glass hover:bg-surface-lighter rounded-lg text-[11px] sm:text-xs font-mono text-foreground/60 hover:text-primary transition-colors flex items-center gap-1 sm:gap-1.5 shrink-0 ml-1 sm:ml-3"
                                     >
                                         {copiedKey === link.name ? (
                                             <><Check size={13} className="text-emerald-400" /> Copied!</>

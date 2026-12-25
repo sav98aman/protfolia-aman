@@ -184,7 +184,7 @@ const JobMatcher = () => {
     };
 
     return (
-        <section id="job-matcher" className="py-24 px-6 relative overflow-hidden">
+        <section id="job-matcher" className="py-16 sm:py-24 px-4 sm:px-6 relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-border/50 to-transparent" />
 
             <div className="max-w-5xl mx-auto">
@@ -201,21 +201,21 @@ const JobMatcher = () => {
                     </div>
                     <TypeWriterHeader
                         text="Job Fit Analyzer"
-                        className="text-4xl md:text-5xl font-extrabold mb-4"
+                        className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4"
                     />
-                    <p className="text-foreground/50 max-w-lg mx-auto text-base leading-relaxed">
+                    <p className="text-foreground/50 max-w-lg mx-auto text-sm sm:text-base leading-relaxed">
                         Paste any job description and get an instant AI analysis of how well Aman's profile matches — with a score, matched skills, and learning gaps.
                     </p>
                 </motion.div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-start">
 
                     {/* Input Panel */}
                     <motion.div
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        className="glass-morphism rounded-3xl p-6 border border-border/30"
+                        className="glass-morphism rounded-3xl p-4 sm:p-6 border border-border/30"
                     >
                         <div className="flex items-center gap-3 mb-4">
                             <div className="p-2 rounded-xl bg-primary/10 border border-primary/20">
@@ -238,9 +238,9 @@ We are looking for a Senior Backend Engineer with experience in Java, Spring Boo
                             className="w-full bg-surface/40 border border-border/40 rounded-2xl px-4 py-3 text-sm text-foreground placeholder:text-foreground/20 focus:outline-none focus:border-primary/50 transition-colors resize-none font-mono leading-relaxed"
                         />
 
-                        <div className="flex items-center justify-between mt-4">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-4">
                             <span className="text-xs text-foreground/30 font-mono">{jd.length} chars</span>
-                            <div className="flex gap-3">
+                            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                                 {(result || status === 'error') && (
                                     <button
                                         onClick={reset}
@@ -266,7 +266,7 @@ We are looking for a Senior Backend Engineer with experience in Java, Spring Boo
                     </motion.div>
 
                     {/* Results Panel */}
-                    <div className="min-h-[400px]">
+                    <div className="min-h-[260px] lg:min-h-[400px]">
                         <AnimatePresence mode="wait">
                             {status === 'idle' && (
                                 <motion.div
@@ -323,7 +323,7 @@ We are looking for a Senior Backend Engineer with experience in Java, Spring Boo
                                     initial={{ opacity: 0, y: 16 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0 }}
-                                    className="glass-morphism rounded-3xl p-6 border border-border/30 space-y-6"
+                                    className="glass-morphism rounded-3xl p-4 sm:p-6 border border-border/30 space-y-6"
                                 >
                                     {/* Score + Verdict */}
                                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">

@@ -270,7 +270,7 @@ const AmanAIChatPopup = () => {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 30, scale: 0.95 }}
                         transition={{ type: "spring", stiffness: 350, damping: 25 }}
-                        className="mb-4 w-[92vw] sm:w-[440px] h-[600px] max-h-[82vh] glass-morphism bg-surface/95 rounded-3xl border border-border/80 shadow-2xl flex flex-col overflow-hidden text-foreground"
+                        className="mb-3 sm:mb-4 w-[calc(100vw-2rem)] sm:w-[440px] h-[min(600px,78dvh)] sm:h-[600px] sm:max-h-[82vh] glass-morphism bg-surface/95 rounded-3xl border border-border/80 shadow-2xl flex flex-col overflow-hidden text-foreground"
                     >
                         {/* Header */}
                         <div className="px-5 py-4 bg-surface/90 border-b border-border/40 flex items-center justify-between shrink-0">
@@ -338,7 +338,7 @@ const AmanAIChatPopup = () => {
                                     )}
 
                                     <div
-                                        className={`max-w-[85%] rounded-2xl px-4 py-2.5 leading-relaxed ${msg.type === 'user'
+                                        className={`max-w-[88%] sm:max-w-[85%] rounded-2xl px-3.5 sm:px-4 py-2.5 leading-relaxed break-words overflow-hidden ${msg.type === 'user'
                                             ? 'bg-primary text-white font-medium rounded-tr-sm shadow-md shadow-primary/20 whitespace-pre-wrap'
                                             : 'bg-surface-lighter/80 text-foreground/90 border border-border/40 rounded-tl-sm'
                                             }`}
@@ -413,7 +413,7 @@ const AmanAIChatPopup = () => {
                                 onChange={(e) => setInput(e.target.value)}
                                 placeholder={isThinking || isTyping ? "Aman is replying..." : "Ask Aman a question..."}
                                 disabled={isThinking || isTyping}
-                                className="flex-1 bg-surface-lighter/70 border border-border/60 rounded-xl px-3.5 py-2.5 text-xs text-foreground placeholder:text-foreground/35 focus:outline-none focus:border-primary transition-all disabled:opacity-50"
+                                className="flex-1 bg-surface-lighter/70 border border-border/60 rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-foreground placeholder:text-foreground/35 focus:outline-none focus:border-primary transition-all disabled:opacity-50"
                             />
                             <button
                                 type="submit"

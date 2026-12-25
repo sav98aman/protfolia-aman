@@ -116,7 +116,7 @@ function App() {
         <AdminResumeModal isOpen={isAdminOpen} onClose={closeAdmin} />
       </React.Suspense>
 
-      <footer className="relative z-10 py-20 border-t border-border/20 text-center overflow-hidden">
+      <footer className="relative z-10 py-14 sm:py-20 px-4 border-t border-border/20 text-center overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
         <p className="text-foreground/50 text-sm mb-4 font-mono">
           © {new Date().getFullYear()} Aman Kumar. High-Scale Fintech & Backend Developer.

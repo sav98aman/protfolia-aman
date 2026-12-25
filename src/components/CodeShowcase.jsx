@@ -23,16 +23,16 @@ public class ScreenerParser {
 }`;
 
     return (
-        <section className="py-24 bg-surface/30">
-            <div className="max-w-7xl mx-auto px-6">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <section className="py-16 sm:py-24 bg-surface/30">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
                     <div>
                         <div className="flex items-center gap-2 text-primary font-mono text-sm mb-4">
                             <span className="w-8 h-px bg-primary" />
                             Technical Depth
                         </div>
-                        <h2 className="text-4xl font-bold mb-6">Solving <span className="text-gradient">Complex Problems</span></h2>
-                        <p className="text-foreground/60 text-lg mb-8 leading-relaxed">
+                        <h2 className="text-3xl sm:text-4xl font-bold mb-5 sm:mb-6">Solving <span className="text-gradient">Complex Problems</span></h2>
+                        <p className="text-foreground/60 text-base sm:text-lg mb-6 sm:mb-8 leading-relaxed">
                             I specialize in building custom engines for complex financial data. At Investobull, I architected a <strong className="text-foreground font-semibold">custom grammar engine</strong> that allowed users to write technical strategies in plain English (LL-Parser based).
                         </p>
 

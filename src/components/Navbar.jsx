@@ -42,15 +42,15 @@ const Navbar = () => {
             animate={{ y: 0 }}
             className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'py-3' : 'py-5'}`}
         >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6">
-                <div className={`glass-morphism rounded-full px-4 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between border-border/30 backdrop-blur-xl transition-all ${scrolled ? 'shadow-2xl shadow-primary/10' : ''
+            <div className="max-w-7xl mx-auto px-3 sm:px-6">
+                <div className={`glass-morphism rounded-full px-3.5 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between border-border/30 backdrop-blur-xl transition-all ${scrolled ? 'shadow-2xl shadow-primary/10' : ''
                     }`}>
                     {/* Brand */}
-                    <a href="#" className="flex items-center gap-2.5 text-primary group shrink-0">
+                    <a href="#" className="flex items-center gap-2 sm:gap-2.5 text-primary group shrink-0">
                         <div className="w-8 h-8 bg-primary rounded-xl flex items-center justify-center font-bold text-white shadow-md shadow-primary/30 group-hover:scale-105 transition-transform">
                             A
                         </div>
-                        <span className="font-bold tracking-tight text-foreground/90 font-mono text-sm">
+                        <span className="font-bold tracking-tight text-foreground/90 font-mono text-xs sm:text-sm">
                             aman<span className="text-primary">.dev</span>
                         </span>
                     </a>

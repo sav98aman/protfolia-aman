@@ -19,13 +19,13 @@ const TypeWriterHeader = ({ text, className = "" }) => {
     }, [isInView, text]);
 
     return (
-        <div ref={ref} className={`font-mono ${className}`}>
+        <div ref={ref} className={`font-mono break-words ${className}`}>
             <span className="text-primary mr-2">{'>'}</span>
             {displayText}
             <motion.span
                 animate={{ opacity: [1, 0] }}
                 transition={{ duration: 0.8, repeat: Infinity }}
-                className="inline-block w-2 h-5 bg-primary ml-1"
+                className="inline-block w-2 h-[0.8em] align-middle bg-primary ml-1"
             />
         </div>
     );

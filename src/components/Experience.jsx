@@ -53,42 +53,42 @@ const experiences = [
 
 const Experience = () => {
     return (
-        <section id="experience" className="py-24 px-6 relative overflow-hidden">
+        <section id="experience" className="py-16 sm:py-24 px-4 sm:px-6 relative overflow-hidden">
             <div className="max-w-6xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.6 }}
-                    className="mb-16"
+                    className="mb-12 sm:mb-16"
                 >
                     <TypeWriterHeader
                         text="Professional Experience"
-                        className="text-4xl md:text-5xl font-extrabold mb-4"
+                        className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4"
                     />
-                    <p className="text-foreground/60 text-lg max-w-2xl">
+                    <p className="text-foreground/60 text-base sm:text-lg max-w-2xl">
                         Building high-performance fintech solutions and scalable backend architectures.
                     </p>
                 </motion.div>
 
-                <div className="space-y-12">
+                <div className="space-y-8 sm:space-y-12">
                     {experiences.map((exp, index) => (
                         <motion.div
                             key={index}
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: index * 0.1 }}
-                            className="glass-morphism rounded-2xl p-6 md:p-10 relative group hover:border-primary/30 transition-all duration-500"
+                            className="glass-morphism rounded-2xl p-5 sm:p-6 md:p-10 relative group hover:border-primary/30 transition-all duration-500"
                         >
                             {/* Background Glow on Hover */}
                             <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl -z-10" />
 
                             <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
-                                <div className="flex-1">
-                                    <div className="flex items-center gap-3 mb-2">
-                                        <div className="p-2 bg-primary/10 rounded-lg text-primary">
+                                <div className="flex-1 min-w-0">
+                                    <div className="flex items-start sm:items-center gap-3 mb-2">
+                                        <div className="p-2 bg-primary/10 rounded-lg text-primary shrink-0">
                                             <Briefcase size={20} />
                                         </div>
-                                        <h3 className="text-2xl font-bold">{exp.company}</h3>
+                                        <h3 className="text-xl sm:text-2xl font-bold leading-snug">{exp.company}</h3>
                                     </div>
 
                                     <div className="flex flex-wrap gap-4 text-foreground/40 text-sm mb-6">
