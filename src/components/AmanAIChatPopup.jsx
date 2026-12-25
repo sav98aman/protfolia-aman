@@ -261,7 +261,7 @@ const AmanAIChatPopup = () => {
     };
 
     return (
-        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end pointer-events-auto">
+        <div className="fixed bottom-20 right-4 sm:bottom-20 sm:right-6 z-50 flex flex-col items-end pointer-events-auto">
             {/* Pop-up Chat Window */}
             <AnimatePresence>
                 {isOpen && (
@@ -270,7 +270,7 @@ const AmanAIChatPopup = () => {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 30, scale: 0.95 }}
                         transition={{ type: "spring", stiffness: 350, damping: 25 }}
-                        className="mb-3 sm:mb-4 w-[calc(100vw-2rem)] sm:w-[440px] h-[min(600px,78dvh)] sm:h-[600px] sm:max-h-[82vh] glass-morphism bg-surface/95 rounded-3xl border border-border/80 shadow-2xl flex flex-col overflow-hidden text-foreground"
+                        className="mb-3 sm:mb-4 w-[calc(100vw-2rem)] sm:w-[440px] h-[min(560px,calc(100dvh-9.5rem))] sm:h-[580px] sm:max-h-[calc(100dvh-10rem)] glass-morphism bg-surface/95 rounded-3xl border border-border/80 shadow-2xl flex flex-col overflow-hidden text-foreground"
                     >
                         {/* Header */}
                         <div className="px-5 py-4 bg-surface/90 border-b border-border/40 flex items-center justify-between shrink-0">
